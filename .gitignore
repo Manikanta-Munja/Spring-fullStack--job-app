@@ -1,0 +1,15 @@
+# React
+frontend/node_modules
+frontend/build
+
+# Spring Boot
+backend/target
+*.log
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# OS
+.DS_Store

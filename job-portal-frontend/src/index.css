@@ -1,0 +1,79 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Bumble Bee Theme */
+  --primary-color: #FFC107;
+  --secondary-color: #000000;
+  --accent-color: #FFB300;
+  --light-bg: #FFF8E1;
+  
+  color-scheme: light;
+  color: #000000;
+  background-color: #FFFFFF;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #000000;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #FFB300;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  color: #000000;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid #000000;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #FFC107;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+button:hover {
+  background-color: #FFB300;
+  border-color: #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+}
+
+input {
+  color: #000000;
+}
+
+input::placeholder {
+  color: #666666;
+}
+

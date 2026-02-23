@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PROJECT_DOCUMENTATION.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%F0%9F%93%8B-job-portal-application---complete-documentation">📋 Job Portal Application - Complete Documentation</h1>
+<p><strong>Date:</strong> February 18, 2026<br>
+<strong>Project Type:</strong> Full Stack Web Application<br>
+<strong>Tech Stack:</strong> React + Spring Boot + MySQL</p>
+<hr>
+<h2 id="%F0%9F%8E%AF-project-overview">🎯 Project Overview</h2>
+<p>A comprehensive job portal web application where:</p>
+<ul>
+<li><strong>Users</strong> can browse jobs and apply for positions</li>
+<li><strong>Admins</strong> can manage job postings and review applications</li>
+<li>Secure authentication with JWT tokens and role-based access control</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%8F%97%EF%B8%8F-architecture">🏗️ Architecture</h2>
+<pre class="hljs"><code><div>┌─────────────────────────────────────────┐
+│         Frontend (React + Vite)         │
+│         Running on Port 5174            │
+└────────────────┬────────────────────────┘
+                 │ HTTP Requests
+                 │ (Axios with JWT)
+                 ↓
+┌─────────────────────────────────────────┐
+│      Backend (Spring Boot 4.0.2)        │
+│      Running on Port 8080               │
+└────────────────┬────────────────────────┘
+                 │ SQL Queries
+                 ↓
+┌─────────────────────────────────────────┐
+│         MySQL Database                  │
+└─────────────────────────────────────────┘
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%94%90-authentication--authorization">🔐 Authentication &amp; Authorization</h2>
+<h3 id="jwt-token-flow">JWT Token Flow</h3>
+<pre class="hljs"><code><div>1. User Login
+   ├─ Email + Password sent to backend
+   └─ Backend validates credentials
+
+2. Token Generation
+   ├─ Access Token (short-lived, carries user email + role)
+   ├─ Refresh Token (7 days validity, stored in database)
+   └─ Both sent to frontend with User Role
+
+3. Token Storage
+   ├─ accessToken → localStorage
+   ├─ refreshToken → localStorage
+   └─ role → localStorage
+
+4. Authenticated Requests
+   ├─ Every API request includes: Authorization: Bearer {accessToken}
+   └─ JwtAuthenticationFilter validates token on backend
+
+5. Auto Token Refresh
+   ├─ When access token expires (401 error)
+   ├─ Frontend automatically requests new token using refresh token
+   ├─ New tokens generated and stored
+   └─ Original request retried
+
+6. Session Expiry
+   ├─ If refresh token also expired or invalid
+   ├─ All tokens cleared
+   └─ User redirected to login
+</div></code></pre>
+<h3 id="role-based-access-control-rbac">Role-Based Access Control (RBAC)</h3>
+<h4 id="user-role">User Role</h4>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Endpoint</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browse all jobs</td>
+<td><code>/api/jobs</code></td>
+<td>GET</td>
+</tr>
+<tr>
+<td>Apply for a job</td>
+<td><code>/api/applications/{jobId}</code></td>
+<td>POST</td>
+</tr>
+<tr>
+<td>View own applications</td>
+<td><code>/api/applications/my</code></td>
+<td>GET</td>
+</tr>
+<tr>
+<td>Check if already applied</td>
+<td><code>/api/applications/check/{jobId}</code></td>
+<td>GET</td>
+</tr>
+</tbody>
+</table>
+<h4 id="admin-role">Admin Role</h4>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Endpoint</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create job posting</td>
+<td><code>/api/jobs</code></td>
+<td>POST</td>
+</tr>
+<tr>
+<td>Delete job posting</td>
+<td><code>/api/jobs/{id}</code></td>
+<td>DELETE</td>
+</tr>
+<tr>
+<td>View job applicants</td>
+<td><code>/api/applications/job/{jobId}</code></td>
+<td>GET</td>
+</tr>
+<tr>
+<td>Update application status</td>
+<td><code>/api/applications/{id}/status?status=SHORTLISTED</code></td>
+<td>PUT</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%F0%9F%93%81-backend-project-structure">📁 Backend Project Structure</h2>
+<pre class="hljs"><code><div>Job-portal-app/
+│
+├── src/main/java/com/mani/Job_portal_app/
+│   │
+│   ├── controller/
+│   │   ├── AuthController.java
+│   │   │   └─ POST /api/auth/login
+│   │   │   └─ POST /api/auth/register
+│   │   │   └─ POST /api/auth/refresh
+│   │   │   └─ POST /api/auth/logout
+│   │   │
+│   │   ├── JobController.java
+│   │   │   └─ GET /api/jobs (all jobs)
+│   │   │   └─ GET /api/jobs/{id} (single job)
+│   │   │   └─ POST /api/jobs (create - ADMIN only)
+│   │   │   └─ DELETE /api/jobs/{id} (delete - ADMIN only)
+│   │   │
+│   │   ├── ApplicationController.java
+│   │   │   └─ POST /api/applications/{jobId} (apply)
+│   │   │   └─ GET /api/applications/my (user's applications)
+│   │   │   └─ GET /api/applications/check/{jobId} (check if applied)
+│   │   │   └─ GET /api/applications/job/{jobId} (view applicants - ADMIN)
+│   │   │   └─ PUT /api/applications/{id}/status (update status - ADMIN)
+│   │   │
+│   │   ├── AdminController.java
+│   │   │   └─ Admin-specific endpoints
+│   │   │
+│   │   └── UserController.java
+│   │       └─ User profile endpoints
+│   │
+│   ├── service/
+│   │   ├── UserService.java
+│   │   │   ├─ register(RegisterRequest)
+│   │   │   ├─ login(LoginRequest) → AuthResponse
+│   │   │   ├─ refresh(String refreshToken) → AuthResponse
+│   │   │   └─ logout(String refreshToken)
+│   │   │
+│   │   ├── JobService.java
+│   │   │   ├─ createJob(JobRequest) → Job
+│   │   │   ├─ getAllJobs() → List&lt;Job&gt;
+│   │   │   ├─ getJobById(Long id) → Job
+│   │   │   └─ deleteJob(Long id) [Cascades to Applications]
+│   │   │
+│   │   └── ApplicationService.java
+│   │       ├─ applyToJob(jobId, email) → Application
+│   │       ├─ getMyApplications(email) → List&lt;Application&gt;
+│   │       ├─ getApplicationsForJob(jobId) → List&lt;Application&gt;
+│   │       ├─ updateStatus(applicationId, status) → Application
+│   │       └─ hasApplied(jobId, email) → boolean
+│   │
+│   ├── entity/
+│   │   ├── User.java
+│   │   │   ├─ id (Long)
+│   │   │   ├─ name (String)
+│   │   │   ├─ email (String, unique)
+│   │   │   ├─ password (String, bcrypt encrypted)
+│   │   │   ├─ role (Enum: USER, ADMIN)
+│   │   │   └─ relationships: (1) → (*) Application, RefreshToken
+│   │   │
+│   │   ├── Job.java
+│   │   │   ├─ id (Long)
+│   │   │   ├─ title (String)
+│   │   │   ├─ company (String)
+│   │   │   ├─ location (String)
+│   │   │   ├─ description (String, max 2000 chars)
+│   │   │   ├─ salary (Double)
+│   │   │   ├─ jobType (String)
+│   │   │   ├─ createdAt (LocalDateTime)
+│   │   │   ├─ applications (List, @JsonIgnore - prevents circular ref)
+│   │   │   └─ cascade delete enabled
+│   │   │
+│   │   ├── Application.java
+│   │   │   ├─ id (Long)
+│   │   │   ├─ applicantEmail (String)
+│   │   │   ├─ job (Job reference)
+│   │   │   ├─ appliedAt (LocalDateTime)
+│   │   │   ├─ status (String: APPLIED, SHORTLISTED, REJECTED)
+│   │   │   └─ unique constraint on (jobId, applicantEmail)
+│   │   │
+│   │   ├── RefreshToken.java
+│   │   │   ├─ id (Long)
+│   │   │   ├─ email (String)
+│   │   │   ├─ token (String, UUID-based)
+│   │   │   └─ expiryDate (LocalDateTime, +7 days from creation)
+│   │   │
+│   │   └── Role.java (Enum)
+│   │       ├─ USER
+│   │       └─ ADMIN
+│   │
+│   ├── repository/
+│   │   ├── UserRepository.java
+│   │   │   └─ findByEmail(String email)
+│   │   │
+│   │   ├── JobRepository.java
+│   │   │   └─ Standard JPA methods
+│   │   │
+│   │   ├── ApplicationRepository.java
+│   │   │   ├─ findByJobIdAndApplicantEmail(Long jobId, String email)
+│   │   │   ├─ findByApplicantEmail(String email)
+│   │   │   ├─ findByJobId(Long jobId)
+│   │   │   └─ existsByJobIdAndApplicantEmail(Long jobId, String email)
+│   │   │
+│   │   └── RefreshTokenRepository.java
+│   │       ├─ findByToken(String token)
+│   │       ├─ deleteByEmail(String email)
+│   │       └─ findByToken with expiry check
+│   │
+│   ├── config/
+│   │   ├── SecurityConfig.java
+│   │   │   ├─ CORS configuration (allows localhost:5173, 5174)
+│   │   │   ├─ JWT authentication filter
+│   │   │   ├─ RBAC authorization rules
+│   │   │   ├─ CSRF disabled for stateless API
+│   │   │   └─ password encoder (BCrypt)
+│   │   │
+│   │   └── CustomUserDetailsService.java
+│   │       └─ Loads user details for authentication
+│   │
+│   └── util/
+│       ├── JwtUtil.java
+│       │   ├─ generateAccessToken(email, role)
+│       │   ├─ generateRefreshToken(email)
+│       │   ├─ extractEmail(token)
+│       │   ├─ validateToken(token)
+│       │   └─ Uses JJWT library
+│       │
+│       └── JwtAuthenticationFilter.java
+│           ├─ Intercepts every request
+│           ├─ Validates Authorization header
+│           ├─ Extracts user from token
+│           └─ Sets SecurityContext for authentication
+│
+└── pom.xml (Maven dependencies)
+    ├─ Spring Boot Starter Web
+    ├─ Spring Security
+    ├─ Spring Data JPA
+    ├─ MySQL Connector
+    ├─ JJWT (JWT library)
+    ├─ Lombok
+    └─ Jackson (JSON processing)
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%8E%A8-frontend-project-structure">🎨 Frontend Project Structure</h2>
+<pre class="hljs"><code><div>job-portal-frontend/
+│
+├── src/
+│   │
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   │   └─ Landing page with project description
+│   │   │
+│   │   ├── Jobs.jsx
+│   │   │   ├─ Fetches: GET /api/jobs
+│   │   │   ├─ Displays list of JobCards
+│   │   │   └─ Shows loading spinner and error states
+│   │   │
+│   │   ├── JobCard.jsx (component)
+│   │   │   ├─ Props: job object
+│   │   │   ├─ On mount: checks if user already applied
+│   │   │   ├─ OnClick: POST /api/applications/{jobId}
+│   │   │   ├─ Shows: Job title, company, location, salary
+│   │   │   └─ Button: &quot;Apply Now&quot; or &quot;Applied ✅&quot;
+│   │   │
+│   │   ├── MyApplications.jsx
+│   │   │   ├─ Protected route (checks token)
+│   │   │   ├─ Fetches: GET /api/applications/my
+│   │   │   ├─ Card layout showing all user's applications
+│   │   │   ├─ Shows: Job title, company, location, status, applied date
+│   │   │   └─ Status colors: APPLIED (blue), SHORTLISTED (green), REJECTED (red)
+│   │   │
+│   │   ├── AdminDashBoard.jsx
+│   │   │   ├─ Protected route (only ADMIN role)
+│   │   │   ├─ Left side: List of all jobs
+│   │   │   │   ├─ Add Job button (form)
+│   │   │   │   ├─ Delete button for each job
+│   │   │   │   └─ View Applicants button
+│   │   │   ├─ Right side: Applicants for selected job
+│   │   │   │   ├─ Shows applicant email and applied date
+│   │   │   │   ├─ Current status badge
+│   │   │   │   └─ Shortlist/Reject buttons
+│   │   │   └─ PUT /api/applications/{id}/status?status=SHORTLISTED
+│   │   │
+│   │   ├── Login.jsx
+│   │   │   ├─ Form: Email, Password
+│   │   │   ├─ POST /api/auth/login
+│   │   │   ├─ Stores: accessToken, refreshToken, role (localStorage)
+│   │   │   └─ Redirects to /jobs on success
+│   │   │
+│   │   └── Register.jsx
+│   │       ├─ Form: Name, Email, Password, Role selection
+│   │       ├─ POST /api/auth/register
+│   │       └─ Redirects to login on success
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   │   ├─ Dynamic links based on authentication
+│   │   │   ├─ Links for USER:
+│   │   │   │   ├─ Home
+│   │   │   │   ├─ Jobs
+│   │   │   │   └─ My Applications
+│   │   │   ├─ Links for ADMIN:
+│   │   │   │   ├─ Home
+│   │   │   │   ├─ Jobs
+│   │   │   │   └─ Admin Dashboard
+│   │   │   ├─ Logout button (when logged in)
+│   │   │   ├─ Login/Register buttons (when not logged in)
+│   │   │   └─ Hamburger menu for mobile
+│   │   │
+│   │   ├── ProtectedRoute.jsx
+│   │   │   ├─ Wrapper component for protected pages
+│   │   │   ├─ Checks: localStorage.accessToken
+│   │   │   └─ Redirects to /login if not authenticated
+│   │   │
+│   │   ├── SearchBar.jsx
+│   │   │   └─ Search functionality (future enhancement)
+│   │   │
+│   │   └── Footer.jsx
+│   │       └─ Footer component
+│   │
+│   ├── api/
+│   │   └── axios.js
+│   │       ├─ Base URL: http://localhost:8080/api
+│   │       ├─ Request Interceptor:
+│   │       │   └─ Attaches Authorization: Bearer {accessToken}
+│   │       ├─ Response Interceptor:
+│   │       │   ├─ On 401 error: auto-refresh token
+│   │       │   ├─ Updates: accessToken, refreshToken, role
+│   │       │   ├─ Retries original request
+│   │       │   └─ Redirects to /login if refresh fails
+│   │       └─ Clears role on logout
+│   │
+│   ├── App.jsx
+│   │   ├─ Routes:
+│   │   │   ├─ / → Home
+│   │   │   ├─ /jobs → Jobs (public)
+│   │   │   ├─ /login → Login
+│   │   │   ├─ /register → Register
+│   │   │   ├─ /my-applications → MyApplications (protected)
+│   │   │   └─ /admin-dashboard → AdminDashBoard (protected)
+│   │   └─ Navbar and routing setup
+│   │
+│   ├── App.css / index.css
+│   │   └─ Bootstrap + custom styling
+│   │
+│   └── main.jsx
+│       └─ React entry point
+│
+├── index.html
+├── package.json
+│   └─ React, React Router, Axios, Bootstrap, Vite
+├── vite.config.js
+└── eslint.config.js
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%94%84-data-flow-examples">🔄 Data Flow Examples</h2>
+<h3 id="example-1-user-applies-for-a-job">Example 1: User Applies for a Job</h3>
+<pre class="hljs"><code><div>1. User sees JobCard on /jobs page
+   └─ Shows job: title, company, location, salary
+
+2. User clicks &quot;Apply Now&quot; button
+   └─ JobCard.jsx handleApply() triggered
+
+3. Frontend sends request:
+   POST /api/applications/5
+   Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+
+4. Backend processes:
+   ├─ JwtAuthenticationFilter validates token
+   ├─ ApplicationController receives request
+   ├─ ApplicationService.applyToJob() called
+   ├─ Checks if already applied (unique constraint)
+   ├─ Creates Application record with:
+   │   ├─ jobId: 5
+   │   ├─ applicantEmail: user@example.com (from JWT)
+   │   ├─ appliedAt: current timestamp
+   │   └─ status: &quot;APPLIED&quot;
+   └─ Returns Application object
+
+5. Frontend updates UI:
+   ├─ Button changes to &quot;Applied ✅&quot; (disabled)
+   └─ Shows confirmation message
+
+6. Application appears in:
+   ├─ User's &quot;My Applications&quot; page
+   └─ Admin's &quot;Applicants&quot; list for that job
+</div></code></pre>
+<h3 id="example-2-admin-updates-application-status">Example 2: Admin Updates Application Status</h3>
+<pre class="hljs"><code><div>1. Admin navigates to Admin Dashboard
+   ├─ GET /api/jobs → shows all jobs
+   └─ Checks user role (must be ADMIN)
+
+2. Admin clicks &quot;View Applicants&quot; for a job
+   └─ GET /api/applications/job/5 → shows list
+
+3. Admin sees applicant with status &quot;APPLIED&quot;
+   └─ Clicks &quot;✅ Shortlist&quot; button
+
+4. Frontend sends request:
+   PUT /api/applications/12/status?status=SHORTLISTED
+   Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+
+5. Backend processes:
+   ├─ Validates admin role (RBAC)
+   ├─ ApplicationService.updateStatus() called
+   ├─ Finds Application with id=12
+   ├─ Updates status = &quot;SHORTLISTED&quot;
+   └─ Returns updated Application
+
+6. Admin sees:
+   ├─ Applicant status changes to &quot;SHORTLISTED&quot;
+   └─ Status badge turns green
+
+7. User sees in &quot;My Applications&quot;:
+   └─ Their application status updated to &quot;SHORTLISTED&quot;
+</div></code></pre>
+<h3 id="example-3-token-auto-refresh">Example 3: Token Auto-Refresh</h3>
+<pre class="hljs"><code><div>1. User logged in, makes API request
+   ├─ accessToken in Authorization header
+   └─ accessToken valid for 15 minutes
+
+2. Access token expires after 15 minutes
+   └─ Next API request fails with 401 error
+
+3. Axios interceptor catches 401:
+   ├─ Extracts refreshToken from localStorage
+   └─ Sends: POST /api/auth/refresh
+      {refreshToken: &quot;uuid-...&quot;}
+
+4. Backend checks RefreshToken:
+   ├─ Token exists in database
+   ├─ Expiry date not passed (7 days)
+   ├─ Deletes old token (rotation)
+   ├─ Generates NEW:
+   │   ├─ accessToken (15 min validity)
+   │   ├─ refreshToken (7 days validity)
+   │   └─ role
+   └─ Returns both tokens
+
+5. Frontend updates localStorage:
+   ├─ accessToken = new token
+   ├─ refreshToken = new token
+   └─ role = preserved
+
+6. Original request retried:
+   ├─ Uses new accessToken
+   └─ Succeeds
+
+7. User never knows token expired!
+   └─ Seamless experience
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%9B%A1%EF%B8%8F-security-features-explained">🛡️ Security Features Explained</h2>
+<h3 id="1-password-hashing-bcrypt">1. Password Hashing (BCrypt)</h3>
+<pre class="hljs"><code><div>User registers with password: &quot;MyPassword123&quot;
+   ↓
+Backend hashes: $2a$10$Salt+Hash = &quot;lxDH5vg2D0lxDH5vg2D0...&quot;
+   ↓
+Stores hash in database (NOT original password)
+   ↓
+Login: compare provided password hash with stored hash
+   ↓
+If match → authentication successful
+</div></code></pre>
+<h3 id="2-jwt-token-structure">2. JWT Token Structure</h3>
+<pre class="hljs"><code><div>accessToken = Header.Payload.Signature
+   ├─ Header: {alg: &quot;HS256&quot;, typ: &quot;JWT&quot;}
+   ├─ Payload: {email: &quot;user@example.com&quot;, role: &quot;USER&quot;, iat: 1234567, exp: 1234667}
+   └─ Signature: HMAC-SHA256(Header.Payload, secret)
+</div></code></pre>
+<h3 id="3-cors-cross-origin-resource-sharing">3. CORS (Cross-Origin Resource Sharing)</h3>
+<pre class="hljs"><code><div>Frontend (localhost:5174) sends request to Backend (localhost:8080)
+   ↓
+Browser checks CORS policy
+   ↓
+Backend responds with:
+   Access-Control-Allow-Origin: http://localhost:5174
+   ├─ Allows request
+   └─ Other origins blocked
+</div></code></pre>
+<h3 id="4-role-based-access-control">4. Role-Based Access Control</h3>
+<pre class="hljs"><code><div>Request: POST /api/jobs (Create job)
+   ├─ Check user role from JWT token
+   ├─ If role = ADMIN → Allow
+   ├─ If role = USER → Deny (403 Forbidden)
+   └─ If no token → Deny (401 Unauthorized)
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%93%8A-database-schema">📊 Database Schema</h2>
+<h3 id="users-table">Users Table</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>BIGINT</td>
+<td>PRIMARY KEY, AUTO_INCREMENT</td>
+</tr>
+<tr>
+<td>name</td>
+<td>VARCHAR(255)</td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td>email</td>
+<td>VARCHAR(255)</td>
+<td>NOT NULL, UNIQUE</td>
+</tr>
+<tr>
+<td>password</td>
+<td>VARCHAR(255)</td>
+<td>NOT NULL (bcrypt hash)</td>
+</tr>
+<tr>
+<td>role</td>
+<td>VARCHAR(20)</td>
+<td>NOT NULL, DEFAULT 'USER'</td>
+</tr>
+</tbody>
+</table>
+<h3 id="jobs-table">Jobs Table</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>BIGINT</td>
+<td>PRIMARY KEY, AUTO_INCREMENT</td>
+</tr>
+<tr>
+<td>title</td>
+<td>VARCHAR(255)</td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td>company</td>
+<td>VARCHAR(255)</td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td>location</td>
+<td>VARCHAR(255)</td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td>description</td>
+<td>VARCHAR(2000)</td>
+<td></td>
+</tr>
+<tr>
+<td>salary</td>
+<td>DOUBLE</td>
+<td></td>
+</tr>
+<tr>
+<td>job_type</td>
+<td>VARCHAR(50)</td>
+<td></td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DATETIME</td>
+<td>NOT NULL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="applications-table">Applications Table</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>BIGINT</td>
+<td>PRIMARY KEY, AUTO_INCREMENT</td>
+</tr>
+<tr>
+<td>job_id</td>
+<td>BIGINT</td>
+<td>FOREIGN KEY → jobs(id), ON DELETE CASCADE</td>
+</tr>
+<tr>
+<td>applicant_email</td>
+<td>VARCHAR(255)</td>
+<td>NOT NULL, FOREIGN KEY → users(email)</td>
+</tr>
+<tr>
+<td>applied_at</td>
+<td>DATETIME</td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td>status</td>
+<td>VARCHAR(50)</td>
+<td>NOT NULL (APPLIED, SHORTLISTED, REJECTED)</td>
+</tr>
+<tr>
+<td>UNIQUE</td>
+<td>(job_id, applicant_email)</td>
+<td>Prevents duplicate applications</td>
+</tr>
+</tbody>
+</table>
+<h3 id="refreshtokens-table">RefreshTokens Table</h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>BIGINT</td>
+<td>PRIMARY KEY, AUTO_INCREMENT</td>
+</tr>
+<tr>
+<td>email</td>
+<td>VARCHAR(255)</td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td>token</td>
+<td>VARCHAR(500)</td>
+<td>NOT NULL, UNIQUE (UUID)</td>
+</tr>
+<tr>
+<td>expiry_date</td>
+<td>DATETIME</td>
+<td>NOT NULL (+7 days)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%F0%9F%9A%80-how-to-run">🚀 How to Run</h2>
+<h3 id="backend">Backend</h3>
+<pre class="hljs"><code><div><span class="hljs-built_in">cd</span> Job-portal-app
+mvn clean install
+mvn spring-boot:run
+<span class="hljs-comment"># Runs on http://localhost:8080</span>
+</div></code></pre>
+<h3 id="frontend">Frontend</h3>
+<pre class="hljs"><code><div><span class="hljs-built_in">cd</span> job-portal-frontend
+npm install
+npm run dev
+<span class="hljs-comment"># Runs on http://localhost:5174</span>
+</div></code></pre>
+<h3 id="database">Database</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">-- MySQL setup required</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">DATABASE</span> jobportal;
+<span class="hljs-keyword">USE</span> jobportal;
+
+<span class="hljs-comment">-- Tables auto-created by JPA Hibernate</span>
+<span class="hljs-comment">-- Just ensure MySQL is running</span>
+</div></code></pre>
+<hr>
+<h2 id="%E2%9C%A8-key-features-summary">✨ Key Features Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>User</th>
+<th>Admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browse jobs</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Apply for jobs</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>View own applications</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Create job postings</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Delete job postings</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>View applicants</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Update applicant status</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Auto token refresh</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Role-based navigation</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%F0%9F%94%A7-technology-stack-details">🔧 Technology Stack Details</h2>
+<h3 id="backend">Backend</h3>
+<ul>
+<li><strong>Spring Boot 4.0.2</strong>: Web framework</li>
+<li><strong>Spring Security</strong>: Authentication &amp; Authorization</li>
+<li><strong>Spring Data JPA</strong>: ORM (Object-Relational Mapping)</li>
+<li><strong>MySQL</strong>: Database</li>
+<li><strong>JJWT</strong>: JWT token generation/validation</li>
+<li><strong>BCrypt</strong>: Password hashing</li>
+<li><strong>Lombok</strong>: Reduces boilerplate code</li>
+<li><strong>Maven</strong>: Dependency management</li>
+</ul>
+<h3 id="frontend">Frontend</h3>
+<ul>
+<li><strong>React 18</strong>: UI framework</li>
+<li><strong>Vite</strong>: Build tool (fast development server)</li>
+<li><strong>React Router</strong>: Client-side routing</li>
+<li><strong>Axios</strong>: HTTP client with interceptors</li>
+<li><strong>Bootstrap 5</strong>: CSS framework</li>
+<li><strong>JavaScript ES6+</strong>: Modern JavaScript</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%9D-important-fixes-applied">📝 Important Fixes Applied</h2>
+<ol>
+<li>✅ <strong>Circular Reference Fix</strong>: Added <code>@JsonIgnore</code> to Job.applications</li>
+<li>✅ <strong>Cascade Delete</strong>: Job deletion cascades to Applications</li>
+<li>✅ <strong>CORS Configuration</strong>: Updated to allow port 5174</li>
+<li>✅ <strong>Auto Token Refresh</strong>: Returns role in refresh response</li>
+<li>✅ <strong>Role-Based Navigation</strong>: Dynamic navbar based on user role</li>
+<li>✅ <strong>Duplicate Application Check</strong>: Prevents users from applying twice</li>
+</ol>
+<hr>
+<h2 id="%F0%9F%8E%93-learning-points">🎓 Learning Points</h2>
+<ol>
+<li><strong>JWT Authentication</strong>: Stateless, token-based authentication</li>
+<li><strong>RBAC</strong>: Different features based on user roles</li>
+<li><strong>Cascade Delete</strong>: Parent deletion cascades to children</li>
+<li><strong>JSON Serialization</strong>: @JsonIgnore prevents circular references</li>
+<li><strong>Token Rotation</strong>: Security best practice for refresh tokens</li>
+<li><strong>CORS</strong>: Securing cross-origin requests</li>
+<li><strong>Axios Interceptors</strong>: Auto-refresh and error handling</li>
+<li><strong>Spring Security</strong>: Securing Spring Boot applications</li>
+</ol>
+<hr>
+<p><strong>End of Documentation</strong></p>
+<p><em>For questions or clarifications, refer to specific sections above.</em></p>
+
+</body>
+</html>

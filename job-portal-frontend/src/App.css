@@ -1,0 +1,284 @@
+/* Bumble Bee Theme - Bootstrap Color Overrides */
+
+/* Primary Color - Yellow */
+.btn-primary {
+  background-color: #FFC107 !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #FFB300 !important;
+  border-color: #000000 !important;
+}
+
+.btn-primary:active,
+.btn-primary:focus {
+  background-color: #FFA500 !important;
+  border-color: #000000 !important;
+  box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.5) !important;
+}
+
+/* Outline Primary Button */
+.btn-outline-primary {
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: #FFC107 !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+}
+
+/* Secondary Button - Black */
+.btn-secondary {
+  background-color: #000000 !important;
+  border-color: #FFC107 !important;
+  color: #FFC107 !important;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background-color: #1a1a1a !important;
+  border-color: #FFB300 !important;
+}
+
+/* Nav Bar */
+.navbar {
+  background-color: #000000 !important;
+  border-bottom: 3px solid #FFC107;
+}
+
+.navbar-light .navbar-brand {
+  color: #FFC107 !important;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.navbar-light .navbar-brand:hover {
+  color: #FFB300 !important;
+}
+
+.navbar-light .nav-link {
+  color: #FFC107 !important;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.navbar-light .nav-link:hover {
+  color: #FFB300 !important;
+}
+
+.navbar-light .navbar-toggler {
+  border-color: #FFC107 !important;
+}
+
+.navbar-light .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23FFC107' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* Cards */
+.card {
+  border: 2px solid #FFC107;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  background-color: #FFC107 !important;
+  color: #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+  font-weight: 600;
+}
+
+/* Alerts */
+.alert-info {
+  background-color: #FFF8E1 !important;
+  border: 2px solid #FFC107 !important;
+  color: #000000 !important;
+}
+
+.alert-warning {
+  background-color: #FFF8E1 !important;
+  border: 2px solid #FFB300 !important;
+  color: #000000 !important;
+}
+
+.alert-danger {
+  background-color: #FFE8E8 !important;
+  border: 2px solid #DC3545 !important;
+  color: #721C24 !important;
+}
+
+.alert-success {
+  background-color: #E8F5E9 !important;
+  border: 2px solid #28A745 !important;
+  color: #155724 !important;
+}
+
+/* Form Controls */
+.form-control {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+}
+
+.form-control:focus {
+  border-color: #FFC107 !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25) !important;
+}
+
+.form-control::placeholder {
+  color: #999999;
+}
+
+.input-group-text {
+  background-color: #FFC107 !important;
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+/* Badge */
+.badge {
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+}
+
+.badge-primary {
+  background-color: #FFC107 !important;
+  color: #000000 !important;
+}
+
+.badge-success {
+  background-color: #28A745 !important;
+}
+
+.badge-danger {
+  background-color: #DC3545 !important;
+}
+
+.badge-info {
+  background-color: #17A2B8 !important;
+}
+
+/* Spinner */
+.spinner-border-sm {
+  color: #FFC107 !important;
+}
+
+.spinner-border {
+  color: #FFC107 !important;
+  border-width: 3px;
+}
+
+/* Links */
+a {
+  color: #000000;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #FFB300;
+}
+
+/* Hero Section */
+.bg-light {
+  background-color: #FFF8E1 !important;
+}
+
+/* Progress Bar */
+.progress {
+  background-color: #E8E8E8 !important;
+  border: 1px solid #000000;
+}
+
+.progress-bar {
+  background-color: #FFC107 !important;
+}
+
+/* Pagination */
+.pagination .page-link {
+  color: #000000;
+  border-color: #FFC107;
+}
+
+.pagination .page-link:hover {
+  background-color: #FFC107;
+  border-color: #FFC107;
+  color: #000000;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #000000;
+  border-color: #000000;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  border: 2px solid #FFC107;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-item:hover {
+  background-color: #FFC107;
+  color: #000000;
+}
+
+.dropdown-item.active {
+  background-color: #000000;
+  color: #FFC107;
+}
+
+/* Table */
+.table {
+  border-color: #000000;
+}
+
+.table thead {
+  background-color: #FFC107;
+  color: #000000;
+}
+
+.table tbody tr:hover {
+  background-color: #FFF8E1;
+}
+
+/* Modal */
+.modal-content {
+  border: 2px solid #FFC107;
+}
+
+.modal-header {
+  background-color: #FFC107;
+  border-bottom: 2px solid #000000;
+  color: #000000;
+}
+
+.modal-header .btn-close {
+  filter: invert(1);
+}
+
+/* Text utilities */
+.text-primary {
+  color: #000000 !important;
+}
+
+/* Utility classes for bumble bee theme */
+.bg-bumble-bee {
+  background: linear-gradient(135deg, #FFC107 0%, #FFB300 100%);
+}
+
+.text-bumble-bee {
+  color: #FFC107;
+  font-weight: 600;
+}
+
+.border-bumble-bee {
+  border: 2px solid #FFC107 !important;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.3s ease;
+}
